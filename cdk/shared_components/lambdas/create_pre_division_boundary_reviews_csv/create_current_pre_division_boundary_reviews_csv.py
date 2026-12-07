@@ -54,10 +54,13 @@ def export_sql():
                 obr.organisation_id AS organisation_id,
                 o.slug as organisation_slug,
                 o.official_name AS organisation_official_name,
-                og.gss AS organisation_gss
+                og.gss AS organisation_gss,
+                brb.short_name as review_body_short_name,
+                brb.full_name as review_body_full_name
             FROM
                 reviews obr
                 JOIN organisations_organisation o ON o.id = obr.organisation_id
+                JOIN organisations_boundaryreviewbody brb ON brb.id = obr.review_body_id
                 JOIN org_geographies og ON og.organisation_id = o.id
                 AND og.active_from <= obr.comparison_date
                 AND (
@@ -86,6 +89,8 @@ def export_sql():
         r.slug,
         r.scraped_status,
         r.dc_stage,
+        r.review_body_short_name,
+        r.review_body_full_name,
         r.latest_event,
         r.consultation_url,
         r.legislation_title,

@@ -38,6 +38,8 @@ def export_sql():
                 o.slug as organisation_slug,
                 o.official_name AS organisation_official_name,
                 og.gss AS organisation_gss,
+                brb.short_name as review_body_short_name,
+                brb.short_name as review_body_full_name,
                 obr.divisionset_id AS new_divisionset_id,
                 (
                     SELECT
@@ -54,6 +56,7 @@ def export_sql():
             FROM
                 organisations_organisationboundaryreview obr
                 JOIN organisations_organisation o ON o.id = obr.organisation_id
+                JOIN organisations_boundaryreviewbody brb ON brb.id = obr.review_body_id
                 JOIN organisations_organisationgeography og ON (
                     og.organisation_id = o.id
                     AND COALESCE(og.start_date, o.start_date) <= obr.effective_date
@@ -84,6 +87,8 @@ def export_sql():
         r.slug,
         r.scraped_status,
         r.dc_stage,
+        r.review_body_short_name,
+        r.review_body_full_name,
         r.latest_event,
         r.consultation_url,
         r.legislation_title,

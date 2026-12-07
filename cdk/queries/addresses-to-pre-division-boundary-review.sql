@@ -3,6 +3,8 @@ UNLOAD (
         review AS (
             SELECT
                 dc_stage,
+                review_body_short_name,
+                review_body_full_name,
                 consultation_url,
                 legislation_title,
                 effective_date,
@@ -23,6 +25,8 @@ UNLOAD (
                 a.addressbase_source,
                 r.boundary_review_id,
                 r.dc_stage,
+                r.review_body_short_name,
+                r.review_body_full_name,
                 r.consultation_url,
                 r.legislation_title,
                 r.effective_date,
@@ -41,9 +45,11 @@ UNLOAD (
         postcode,
         addressbase_source,
         MAP(
-            ARRAY['dc_stage', 'consultation_url', 'legislation_title', 'effective_date', 'organisation_name', 'organisation_official_name', 'organisation_gss'],
+            ARRAY['dc_stage', 'review_body_short_name', 'review_body_full_name', 'consultation_url', 'legislation_title', 'effective_date', 'organisation_name', 'organisation_official_name', 'organisation_gss'],
             ARRAY[
                 dc_stage,
+                review_body_short_name,
+                review_body_full_name,
                 consultation_url,
                 legislation_title,
                 effective_date,
