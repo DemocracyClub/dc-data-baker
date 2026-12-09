@@ -176,6 +176,9 @@ class CurrentBoundaryChangesCoordinatorStack(DataBakerStack):
             targets=[
                 aws_events_targets.SqsQueue(
                     event_queue,
+                    message=aws_events.RuleTargetInput.from_text(
+                        "boundary_change_set_changed"
+                    ),
                     message_group_id="boundary_change_set_changed",
                 ),
             ],

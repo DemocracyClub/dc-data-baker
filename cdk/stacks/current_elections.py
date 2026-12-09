@@ -204,6 +204,9 @@ class CurrentElectionsStack(DataBakerStack):
             targets=[
                 aws_events_targets.SqsQueue(
                     event_queue,
+                    message=aws_events.RuleTargetInput.from_text(
+                        "elections_set_changed"
+                    ),
                     message_group_id="elections_set_changed",
                 ),
             ],
