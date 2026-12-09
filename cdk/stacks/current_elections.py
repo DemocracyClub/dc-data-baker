@@ -152,7 +152,7 @@ class CurrentElectionsStack(DataBakerStack):
             entry="cdk/shared_components/lambdas/create_current_elections_csv",
             index="create_current_elections_csv.py",
             timeout=Duration.seconds(900),
-            memory_size=2048,
+            memory_size=4096,
         )
 
         create_current_elections_csv_function.add_to_role_policy(
