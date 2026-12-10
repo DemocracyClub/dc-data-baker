@@ -26,14 +26,18 @@ def get_named_query_by_name(query_name: str) -> dict:
     response = athena_client.list_named_queries(WorkGroup="dc-data-baker")
     named_query_ids = response.get("NamedQueryIds", [])
 
-    # Iterate over each ID and retrieve the details
-    for query_id in named_query_ids:
-        query_details = athena_client.get_named_query(
-            NamedQueryId=query_id,
-        )
-        named_query = query_details.get("NamedQuery", {})
-        if named_query.get("Name") == query_name:
-            return named_query
+    # batch_get_named_query has a hard limit of 50 named queries per batch
+    batch_size = 50
+    for i in range(0, len(named_query_ids), batch_size):
+        batch = named_query_ids[i : i + batch_size]
+
+        named_queries = athena_client.batch_get_named_query(
+            NamedQueryIds=batch,
+        )["NamedQueries"]
+        # Iterate over each query and try to match the name
+        for query in named_queries:
+            if query.get("Name") == query_name:
+                return query
 
     # Raise if no query found
     raise ValueError(f"Query {query_name} not found")
