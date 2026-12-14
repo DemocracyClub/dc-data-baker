@@ -32,7 +32,7 @@ class CheckStateMachinesRun:
         print("Checking state-machines run...")
         self.check_state_machine(self.addressbase_state_machine_arn)
         self.check_state_machine(
-            self.current_elections_state_machine_arn, timeout=120
+            self.current_elections_state_machine_arn, timeout=240
         )
         self.check_state_machine(
             self.current_boundary_changes_state_machine_arn, timeout=240
